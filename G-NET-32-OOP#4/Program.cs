@@ -1,5 +1,9 @@
-﻿namespace G_NET_32_OOP_4
+﻿using G_NET_32_OOP_3;
+using G_NET_32_OOP_4.MovieBooking;
+
+namespace G_NET_32_OOP_4
 {
+    
     internal class Program
     {
         static void Main(string[] args)
@@ -11,6 +15,7 @@
              * is done at runtime 
              */
             #endregion
+
 
             #region Question 2 
             /* 
@@ -27,6 +32,27 @@
              */
             #endregion
             #endregion
+
+            static void ProcessTicket(Ticket t)
+            {
+                t.printticket(t);
+            }
+
+            Cinema c = new Cinema();    
+            c.OpenCinema();
+            StandardTicket st = new StandardTicket("d04",1,0.5m,"BO7A");
+            st.setPrice(200);
+            VIPTicket vp = new VIPTicket(2,.1m,"3OKAL",30.00m , true);
+            vp.setPrice(3,100);
+            IMAXTicket IMT = new IMAXTicket(3, 0.9m, "TT7", false);
+            IMT.setPrice(500);
+            c.addticket(st);
+            c.addticket(vp);
+            c.addticket(IMT);
+            c.printalltickets();
+            ProcessTicket(vp);  
+            c.CloseCinema();
+
         }
     }
 }
